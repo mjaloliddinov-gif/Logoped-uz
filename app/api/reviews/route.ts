@@ -47,7 +47,7 @@ export async function POST(req:Request){try{
  let b:any;try{b=JSON.parse(raw)}catch{return json({error:'Noto‘g‘ri so‘rov'},400)}
  const now=new Date().toISOString();
  if(b.action==='save'){
-  if(!WRITERS.includes(m.role))return json({error:'Sharh qoldirish uchun tasdiqlangan ota-ona, logoped yoki administrator hisobi kerak.'},403);
+  if(!WRITERS.includes(m.role))return json({error:'Sharh qoldirish uchun tasdiqlangan ota-ona, o‘qituvchi yoki administrator hisobi kerak.'},403);
   const target=typeof b.target==='string'?b.target:'';if(!target||target.length>100||!await targetOk(target,m.role==='admin'))return json({error:'Material topilmadi'},404);
   if(!validRating(b.rating))return json({error:'1 dan 5 gacha baho tanlang.'},400);
   const text=clean(b.text,MAX_TEXT+1);if(text.length>MAX_TEXT)return json({error:'Sharh '+MAX_TEXT+' belgidan oshmasin.'},400);

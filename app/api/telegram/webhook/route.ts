@@ -16,11 +16,11 @@ async function sendCode(chat:number,user:{id:string;email:string},greeting=''){
  await say(chat,text,site?{reply_markup:{inline_keyboard:[[{text:'🌐 Saytga kirish',url:site+'/login?code='+code}]]}}:{reply_markup:mainKeyboard});
  if(site)await say(chat,'Yangi kod kerak bo‘lsa, pastdagi «'+CODE_BUTTON+'» tugmasini bosing.',{reply_markup:mainKeyboard});
 }
-const PARENT='👨‍👩‍👧 Ota-ona',STUDENT='🧒 O‘quvchi',LOGOPED='🩺 Logoped';
+const PARENT='👨‍👩‍👧 Ota-ona',STUDENT='🧒 O‘quvchi',LOGOPED='🩺 O‘qituvchi';
 type Role='parent'|'student'|'logoped';
 const roleKeyboard={reply_markup:{keyboard:[[{text:PARENT}],[{text:STUDENT}],[{text:LOGOPED}]],resize_keyboard:true,one_time_keyboard:true}};
 const roleOf=(v:unknown):Role=>v==='logoped'?'logoped':v==='student'?'student':'parent';
-const ROLE_NAMES:Record<string,string>={admin:'administrator',logoped:'logoped',parent:'ota-ona',student:'o‘quvchi'};
+const ROLE_NAMES:Record<string,string>={admin:'administrator',logoped:'o‘qituvchi',parent:'ota-ona',student:'o‘quvchi'};
 const memberOf=async(id:string)=>db.prepare('SELECT * FROM members WHERE id=?').bind(id).first<{id:string;email:string;role:string}>();
 /** Who approves logopeds: administrators who use the bot, plus chats listed in settings.telegram_approvers. */
 async function approverChats():Promise<number[]>{
@@ -30,14 +30,14 @@ async function approverChats():Promise<number[]>{
  for(const a of admins){const p=await setting('profile:'+a.id).catch(()=>null);if(Number.isSafeInteger(Number(p?.telegram?.id))&&Number(p.telegram.id)>0)ids.add(Number(p.telegram.id))}
  return [...ids];
 }
-/** "Siz logoped sifatida kirasiz" — every code says which cabinet it opens. */
+/** "Siz o‘qituvchi sifatida kirasiz" — every code says which cabinet it opens. */
 async function roleLine(userId:string){
  const member=await memberOf(userId).catch(()=>null);
  const profile=await setting('profile:'+userId).catch(()=>null),name=clean(profile?.name,80);
  const hello='Assalomu alaykum'+(name?', <b>'+name+'</b>':'')+'!';
  if(member?.role&&ROLE_NAMES[member.role])return hello+'\nSiz <b>'+ROLE_NAMES[member.role]+'</b> sifatida kirasiz.';
- if(profile?.requestedRole==='logoped')return hello+'\nSiz <b>logoped</b> sifatida ro‘yxatdan o‘tgansiz. Administrator tasdiqlashi kutilmoqda.';
- if(profile?.requestedRole==='student')return hello+'\nSiz <b>o‘quvchi</b> sifatida ro‘yxatdan o‘tgansiz. Logopedingiz yuborgan taklif havolasini oching — shu bilan kabinetingiz ochiladi.';
+ if(profile?.requestedRole==='logoped')return hello+'\nSiz <b>o‘qituvchi</b> sifatida ro‘yxatdan o‘tgansiz. Administrator tasdiqlashi kutilmoqda.';
+ if(profile?.requestedRole==='student')return hello+'\nSiz <b>o‘quvchi</b> sifatida ro‘yxatdan o‘tgansiz. O‘qituvchingiz yuborgan taklif havolasini oching — shu bilan kabinetingiz ochiladi.';
  return hello;
 }
 async function register(from:any,name:string,phone:string,role:Role){
@@ -47,7 +47,7 @@ async function register(from:any,name:string,phone:string,role:Role){
  if(created.data?.user)userId=created.data.user.id;
  else{const link=await admin.generateLink({type:'magiclink',email});userId=link.data?.user?.id;if(!userId)throw Error('user_not_created');}
  await db.batch([
-  // Parents are active at once. A student becomes active through a logoped's invite; a logoped after approval.
+  // Parents are active at once. A student becomes active through a o‘qituvchi's invite; a o‘qituvchi after approval.
   db.prepare('INSERT INTO members VALUES (?,?,?) ON CONFLICT(id) DO NOTHING').bind(userId,email,role==='parent'?'parent':'pending'),
   putSetting('profile:'+userId,{name,phone,requestedRole:role,telegram:{id:from.id,username:clean(from.username,64)||undefined},submittedAt:now}),
   putSetting('tg:'+from.id,{user:userId,email}),
@@ -59,8 +59,8 @@ async function register(from:any,name:string,phone:string,role:Role){
 async function askApproval(user:{id:string},name:string,phone:string,username?:string){
  const now=new Date().toISOString();
  const admins=(await db.prepare("SELECT id FROM members WHERE role='admin'").all<{id:string}>()).results;
- if(admins.length)await db.batch(admins.map(a=>db.prepare("INSERT INTO notifications VALUES (?,?,?,?,'0')").bind(crypto.randomUUID(),a.id,'Yangi logoped so‘rovi: '+name+' ('+phone+')',now)));
- const text='🩺 <b>Yangi logoped so‘rovi</b>\n\nIsm: <b>'+name+'</b>\nTelefon: '+phone+(username?'\nTelegram: @'+username:'')+'\n\nUshbu odam logoped ekanini tasdiqlaysizmi?';
+ if(admins.length)await db.batch(admins.map(a=>db.prepare("INSERT INTO notifications VALUES (?,?,?,?,'0')").bind(crypto.randomUUID(),a.id,'Yangi o‘qituvchi so‘rovi: '+name+' ('+phone+')',now)));
+ const text='🩺 <b>Yangi o‘qituvchi so‘rovi</b>\n\nIsm: <b>'+name+'</b>\nTelefon: '+phone+(username?'\nTelegram: @'+username:'')+'\n\nUshbu odam o‘qituvchi ekanini tasdiqlaysizmi?';
  const markup={reply_markup:{inline_keyboard:[[{text:'✅ Tasdiqlash',callback_data:'ap:'+user.id},{text:'❌ Rad etish',callback_data:'rj:'+user.id}]]}};
  for(const chat of await approverChats()){try{await say(chat,text,markup)}catch{}}
 }
@@ -77,12 +77,12 @@ async function onApproval(q:any){
  if(action==='ap'){
   if(member.role!=='pending'&&member.role!=='logoped'){await answer('Bu hisobning roli boshqa');return}
   await db.batch([db.prepare("UPDATE members SET role='logoped' WHERE id=? AND role IN ('pending','logoped')").bind(userId),db.prepare("INSERT INTO notifications VALUES (?,?,?,?,'0')").bind(crypto.randomUUID(),userId,'Hisobingiz tasdiqlandi',now),db.prepare('INSERT INTO audit VALUES (?,?,?,?,?)').bind(crypto.randomUUID(),approver?.id||'telegram:'+q.from.id,'role',userId,now)]);
-  result='✅ Tasdiqlandi: '+name+' endi logoped.';
-  const chat=Number(profile?.telegram?.id);if(chat>0)await sendCode(chat,{id:userId,email:member.email},'✅ <b>Hisobingiz tasdiqlandi!</b>\nSiz <b>logoped</b> sifatida kirasiz.');
+  result='✅ Tasdiqlandi: '+name+' endi o‘qituvchi.';
+  const chat=Number(profile?.telegram?.id);if(chat>0)await sendCode(chat,{id:userId,email:member.email},'✅ <b>Hisobingiz tasdiqlandi!</b>\nSiz <b>o‘qituvchi</b> sifatida kirasiz.');
  }else{
   await db.batch([putSetting('profile:'+userId,{...profile,requestedRole:'rejected',rejectedAt:now}),db.prepare('INSERT INTO audit VALUES (?,?,?,?,?)').bind(crypto.randomUUID(),approver?.id||'telegram:'+q.from.id,'role_rejected',userId,now)]);
   result='❌ Rad etildi: '+name+'.';
-  const chat=Number(profile?.telegram?.id);if(chat>0)await say(chat,'Afsuski, logoped sifatidagi so‘rovingiz tasdiqlanmadi. Savollar bo‘lsa, administrator bilan bog‘laning.');
+  const chat=Number(profile?.telegram?.id);if(chat>0)await say(chat,'Afsuski, o‘qituvchi sifatidagi so‘rovingiz tasdiqlanmadi. Savollar bo‘lsa, administrator bilan bog‘laning.');
  }
  await answer(result);
  if(q.message?.chat?.id&&q.message?.message_id)await telegram('editMessageText',{chat_id:q.message.chat.id,message_id:q.message.message_id,text:clean(q.message.text,900)+'\n\n'+result}).catch(()=>{});
@@ -113,7 +113,7 @@ export async function POST(req:Request){
   const state=await setting('tgstate:'+from.id);
   if(inviteToken){
    const invite=validInviteToken(inviteToken)?await findInvite(db as any,inviteToken):null;
-   if(!invite||invite.status!=='pending'||invite.expires<new Date().toISOString()){await say(chat,'⚠️ Bu taklif havolasi yaroqsiz yoki muddati tugagan. Logopeddan yangi havola so‘rang.');return ok()}
+   if(!invite||invite.status!=='pending'||invite.expires<new Date().toISOString()){await say(chat,'⚠️ Bu taklif havolasi yaroqsiz yoki muddati tugagan. O‘qituvchidan yangi havola so‘rang.');return ok()}
    const student=await db.prepare("SELECT data FROM records WHERE id=? AND kind='student'").bind(invite.student).first<{data:string}>();
    const childName=clean(student?JSON.parse(student.data).name:'',80);
    await putSetting('tgstate:'+from.id,{step:'name',role:invite.role==='student'?'student':'parent',invite:inviteToken}).run();
@@ -122,7 +122,7 @@ export async function POST(req:Request){
   }
   if(text.startsWith('/start')||!state){
    await putSetting('tgstate:'+from.id,{step:'role'}).run();
-   await say(chat,'Assalomu alaykum! <b>LOGOPED.UZ</b> ga xush kelibsiz.\n\n<b>Siz kimsiz?</b> Pastdagi tugmalardan birini bosing:\n\n'+PARENT+' — farzandingizning vazifa va baholarini kuzatasiz\n'+STUDENT+' — logoped bergan mashqlarni bajarasiz\n'+LOGOPED+' — o‘quvchilar bilan ishlaysiz (administrator tasdiqlaydi)',roleKeyboard);
+   await say(chat,'Assalomu alaykum! <b>LOGOPED.UZ</b> ga xush kelibsiz.\n\n<b>Siz kimsiz?</b> Pastdagi tugmalardan birini bosing:\n\n'+PARENT+' — farzandingizning vazifa va baholarini kuzatasiz\n'+STUDENT+' — o‘qituvchi bergan mashqlarni bajarasiz\n'+LOGOPED+' — o‘quvchilar bilan ishlaysiz (administrator tasdiqlaydi)',roleKeyboard);
    return ok();
   }
   if(state.step==='role'){
@@ -136,7 +136,7 @@ export async function POST(req:Request){
    const name=clean(text,80);
    if(name.length<2||text.startsWith('/')){await say(chat,'Iltimos, ismingiz va familiyangizni matn bilan yozing.');return ok()}
    await putSetting('tgstate:'+from.id,{...state,step:'phone',name,role:roleOf(state.role)}).run();
-   await say(chat,'Rahmat, <b>'+name+'</b>!\n\nEndi pastdagi tugmani bosib, <b>telefon raqamingizni</b> yuboring. '+(state.role==='logoped'?'Administrator sizni shu raqam orqali taniydi.':'Logoped sizni shu raqam orqali taniydi.'),{reply_markup:{keyboard:[[{text:'📱 Telefon raqamni yuborish',request_contact:true}]],resize_keyboard:true,one_time_keyboard:true}});
+   await say(chat,'Rahmat, <b>'+name+'</b>!\n\nEndi pastdagi tugmani bosib, <b>telefon raqamingizni</b> yuboring. '+(state.role==='logoped'?'Administrator sizni shu raqam orqali taniydi.':'O‘qituvchi sizni shu raqam orqali taniydi.'),{reply_markup:{keyboard:[[{text:'📱 Telefon raqamni yuborish',request_contact:true}]],resize_keyboard:true,one_time_keyboard:true}});
    return ok();
   }
   if(state.step==='phone'){
@@ -147,7 +147,7 @@ export async function POST(req:Request){
    if(state.invite){await joinByInvite(chat,user,String(state.invite));return ok()}
    if(role==='logoped'){
     await askApproval(user,name,phone,clean(from.username,64)||undefined);
-    await say(chat,'✅ So‘rovingiz qabul qilindi — siz <b>logoped</b> sifatida ro‘yxatdan o‘tdingiz!\n\nAdministrator tasdiqlagach, shu yerga xabar va kirish kodi keladi.',{reply_markup:mainKeyboard});
+    await say(chat,'✅ So‘rovingiz qabul qilindi — siz <b>o‘qituvchi</b> sifatida ro‘yxatdan o‘tdingiz!\n\nAdministrator tasdiqlagach, shu yerga xabar va kirish kodi keladi.',{reply_markup:mainKeyboard});
    }else if(role==='student')await sendCode(chat,user,'✅ Ro‘yxatdan o‘tdingiz — siz <b>o‘quvchi</b>siz!\n\nLogopedingizdan <b>taklif havolasini</b> so‘rang va uni oching. Shundan keyin vazifalaringiz va baholaringiz shu botga keladi.');
    else await sendCode(chat,user,'✅ Ro‘yxatdan o‘tdingiz — siz <b>ota-ona</b>siz!\n\nLogoped yuborgan taklif havolasini oching. Shundan keyin farzandingizning uyga vazifalari, izohlari va baholari shu botga keladi.');
    return ok();

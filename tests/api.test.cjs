@@ -21,7 +21,7 @@ current='t2';const second=await invitation({action:'create',student:b.id,role:'p
 current='admin';assert(!(await(await api.GET()).json()).records.some(r=>r.kind==='student'));count++;
 current='t1';const task=await post({kind:'task',student:a.id,data:{title:'Original',body:'Protected',status:'Yangi'}});await post({kind:'task',student:b.id,data:{title:'Denied'}},403);
 current='p1';const visible=await (await api.GET()).json();assert(visible.records.some(r=>r.id===a.id));assert(!visible.records.some(r=>r.id===b.id));assert.equal(visible.notifications.length,1);count+=3;
-await post({id:task.id,data:{status:'Logoped tekshirdi'}},403);await post({id:task.id,data:{status:'Logoped tekshiruvini kutmoqda',title:'Tampered',parentComment:'Done'}});const after=JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(task.id).data);assert.equal(after.title,'Original');assert.equal(after.parentComment,'Done');count+=2;
+await post({id:task.id,data:{status:'O‘qituvchi tekshirdi'}},403);await post({id:task.id,data:{status:'O‘qituvchi tekshiruvini kutmoqda',title:'Tampered',parentComment:'Done'}});const after=JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(task.id).data);assert.equal(after.title,'Original');assert.equal(after.parentComment,'Done');count+=2;
 await post({kind:'observation',student:a.id,data:{correct:1,total:2}},403);await post({action:'role',id:'p1',role:'logoped'},403);await post({kind:'favorite',data:{exercise:'ex0',active:true}});await post({action:'read'});assert.equal(sql.prepare('SELECT seen FROM notifications WHERE owner=?').get('p1').seen,'1');count++;
 current='p2';await post({id:task.id,data:{status:'Bajarilmoqda'}},403);assert(!(await(await api.GET()).json()).records.some(r=>r.kind==='favorite'));count++;
 current='t1';await post({kind:'observation',student:a.id,data:{correct:3,total:2}},400);await post({kind:'observation',student:a.id,data:{correct:1.5,total:2}},400);await post({kind:'observation',student:a.id,data:{correct:1,total:2,date:'2026-10-10',sound:'A'}});
@@ -42,7 +42,7 @@ current='admin';const adminView=await(await api.GET()).json();assert.equal(admin
 await post({action:'role',id:'missing-user',role:'parent'},404);await post({action:'role',id:'newparent',role:'parent'});
 current='newparent';assert.equal((await(await api.GET()).json()).me.role,'parent');count++;await post({action:'join',name:'Changed role',requestedRole:'logoped'},409);
 current='p1';assert.equal((await(await api.GET()).json()).me.profile,null);count++;
-current='t1';await post({id:task.id,data:{status:'Logoped tekshirdi',reviewComment:'Well done'}});
+current='t1';await post({id:task.id,data:{status:'O‘qituvchi tekshirdi',reviewComment:'Well done'}});
 await post({kind:'note',student:a.id,data:{title:'Private clinical note',body:'Restricted'}});
 await post({kind:'skill',student:a.id,data:{sound:'R',status:'Mashq qilinmoqda'}});
 await post({action:'group_session',students:[a.id,b.id],data:{title:'Group',date:'2026-10-12',time:'10:00'}},403);
@@ -74,7 +74,7 @@ current='admin';await post({action:'role',id:'p1',role:'pending'});current='p1';
 
 current='admin';await post({action:'care_access',enabled:true});const adminLink=await invitation({action:'create',student:ownStudent.id,role:'parent',email:'newparent@example.test'});
 current='newparent';await invitation({action:'accept',token:adminLink.url.split('#')[1]});const adminAssigned=await(await api.GET()).json();assert(adminAssigned.records.some(r=>r.id===home.id));assert.equal(adminAssigned.records.find(r=>r.id===grade.id).data.score,4);assert(adminAssigned.records.some(r=>r.student===ownStudent.id&&r.kind==='note'));count+=3;
-await post({id:home.id,data:{status:'Bajarildi',answer:'Birgalikda bajardik'}});current='admin';await post({id:home.id,data:{status:'Logoped tekshirdi',reviewComment:'Yaxshi bajarilgan'}});current='newparent';assert.equal((await(await api.GET()).json()).records.find(r=>r.id===home.id).data.reviewComment,'Yaxshi bajarilgan');count++;
+await post({id:home.id,data:{status:'Bajarildi',answer:'Birgalikda bajardik'}});current='admin';await post({id:home.id,data:{status:'O‘qituvchi tekshirdi',reviewComment:'Yaxshi bajarilgan'}});current='newparent';assert.equal((await(await api.GET()).json()).records.find(r=>r.id===home.id).data.reviewComment,'Yaxshi bajarilgan');count++;
 
 // Student conversations are separate from parent and other student conversations.
 current='admin';const childChat=await chatGet('c1');assert(childChat.messages.some(x=>x.text==='Student question'));assert(!childChat.messages.some(x=>x.sender==='p1'));count+=2;
@@ -99,8 +99,8 @@ current='t1';const vf=await finish({student:a.id,lesson:video.id});auto=JSON.par
 current='admin';await post({id:video.id,data:{name:'Hidden',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',published:false}});current='c1';await finish({student:a.id,lesson:video.id},404);
 current='p2';const parentFinish=await finish({student:b.id,lesson:'ex3'});const br=JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(b.id).data);sql.prepare('UPDATE records SET data=? WHERE id=?').run(JSON.stringify({...br,parent:''}),b.id);assert(!(await(await api.GET()).json()).records.some(r=>r.id===parentFinish.taskId||r.data.homework===parentFinish.taskId));count++;
 current='c1';const taskCount=sql.prepare("SELECT COUNT(*) n FROM records WHERE kind='task'").get().n;await post({id:completed.taskId,data:{status:'Bajarildi',answer:'Done'}});assert.equal(sql.prepare("SELECT COUNT(*) n FROM records WHERE kind='task'").get().n,taskCount);count++;
-current='t1';await post({id:completed.taskId,data:{...JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(completed.taskId).data),status:'Logoped tekshirdi',reviewComment:'Checked'}});
-current='c1';await finish({student:a.id,lesson:'ex4'});assert.equal(JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(completed.taskId).data).status,'Logoped tekshirdi');count++;
+current='t1';await post({id:completed.taskId,data:{...JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(completed.taskId).data),status:'O‘qituvchi tekshirdi',reviewComment:'Checked'}});
+current='c1';await finish({student:a.id,lesson:'ex4'});assert.equal(JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(completed.taskId).data).status,'O‘qituvchi tekshirdi');count++;
 const completion=sql.prepare("SELECT id FROM records WHERE kind='completion' AND student=? AND json_extract(data,'$.lesson')='ex4'").get(a.id);await post({id:completion.id,data:{title:'Tampered'}},403);
 current='admin';await post({action:'role',id:'c2',role:'pending'});await chatGet('c2',403);current='c2';await chatGet('admin',403);await finish({student:b.id,lesson:'ex0'},403);current=null;await finish({student:a.id,lesson:'ex0'},401);
 // Review workflow: atomic task + grade + feedback, authorization and repeat protection.
@@ -116,7 +116,7 @@ await post({action:'review_task',id:reviewTask.id,comment:'',score:4,criteria:'S
 assert.equal(JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(reviewTask.id).data).status,'Bajarildi');count++;
 const reviewed=await post({action:'review_task',id:reviewTask.id,comment:'Clear work',score:4,criteria:'Steps completed'});
 const savedReview=JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(reviewTask.id).data);
-assert.equal(savedReview.status,'Logoped tekshirdi');assert.equal(savedReview.answer,'Parent response');assert.equal(savedReview.reviewComment,'Clear work');count+=3;
+assert.equal(savedReview.status,'O‘qituvchi tekshirdi');assert.equal(savedReview.answer,'Parent response');assert.equal(savedReview.reviewComment,'Clear work');count+=3;
 assert.equal(JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(reviewed.gradeId).data).score,4);count++;
 const noticeCount=sql.prepare('SELECT COUNT(*) n FROM notifications').get().n;await post({action:'review_task',id:reviewTask.id,comment:'Duplicate',score:5,criteria:'Steps'},409);
 assert.equal(sql.prepare('SELECT COUNT(*) n FROM notifications').get().n,noticeCount);assert.equal(JSON.parse(sql.prepare('SELECT data FROM records WHERE id=?').get(reviewed.gradeId).data).score,4);count+=2;

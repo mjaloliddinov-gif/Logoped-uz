@@ -5,7 +5,7 @@ import {localize as t} from '../lib/i18n';
 import {useLocale} from './Preferences';
 import {CarePanel as Editor} from './CarePanel';
 import {tashkentDate} from './Gradebook';
-const awaiting=(r:any)=>r.kind==='task'&&['Bajarildi','Logoped tekshiruvini kutmoqda'].includes(r.data.status);
+const awaiting=(r:any)=>r.kind==='task'&&['Bajarildi','O‘qituvchi tekshiruvini kutmoqda'].includes(r.data.status);
 export function ReviewQueue({data,save,student=''}:any){
  useLocale();
  const [selected,S]=useState(''),[busy,B]=useState(false),[message,M]=useState('');

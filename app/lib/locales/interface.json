@@ -111,9 +111,9 @@
     "en": "Learning through enjoyable games",
     "ru": "Учимся с увлекательными играми"
   },
-  "Logoped va": {
+  "O‘qituvchi va": {
     "en": "Therapist and",
-    "ru": "Логопед и"
+    "ru": "Педагог и"
   },
   "ota-ona —": {
     "en": "parent —",
@@ -179,9 +179,9 @@
     "en": "interactive game types",
     "ru": "видов интерактивных игр"
   },
-  "logoped, ota-ona va bola — bir jamoa": {
+  "o‘qituvchi, ota-ona va bola — bir jamoa": {
     "en": "therapist, parent and child — one team",
-    "ru": "логопед, родитель и ребёнок — одна команда"
+    "ru": "педагог, родитель и ребёнок — одна команда"
   },
   "NEGA LOGOPED.UZ?": {
     "en": "WHY LOGOPED.UZ?",
@@ -263,9 +263,9 @@
     "en": "Completed exercises and games are saved to your personal history.",
     "ru": "Выполненные упражнения и игры сохраняются в личной истории."
   },
-  "Logoped bilan davom eting": {
+  "O‘qituvchi bilan davom eting": {
     "en": "Continue with your therapist",
-    "ru": "Продолжайте с логопедом"
+    "ru": "Продолжайте с педагогом"
   },
   "Kabinetda individual topshiriqlar, jadval va kuzatuvlarni ko‘ring.": {
     "en": "See your individual tasks, schedule and observations in your dashboard.",
@@ -411,9 +411,9 @@
     "en": "The video library is being prepared",
     "ru": "Видеобиблиотека готовится"
   },
-  "Logoped tasdiqlagan darslar qo‘shilgach shu yerda ko‘rinadi.": {
+  "O‘qituvchi tasdiqlagan darslar qo‘shilgach shu yerda ko‘rinadi.": {
     "en": "Approved lessons will appear here once added.",
-    "ru": "Здесь появятся уроки, одобренные логопедом."
+    "ru": "Здесь появятся уроки, одобренные педагогом."
   },
   "Birinchi videoni qo‘shish": {
     "en": "Add the first video",
@@ -515,9 +515,9 @@
     "en": "In progress",
     "ru": "Выполняется"
   },
-  "Logoped tekshirdi": {
+  "O‘qituvchi tekshirdi": {
     "en": "Reviewed by therapist",
-    "ru": "Проверено логопедом"
+    "ru": "Проверено педагогом"
   },
   "Rejalashtirilgan": {
     "en": "Scheduled",
@@ -567,9 +567,9 @@
     "en": "Administrator",
     "ru": "Администратор"
   },
-  "Logoped": {
-    "en": "Speech therapist",
-    "ru": "Логопед"
+  "O‘qituvchi": {
+    "en": "Teacher",
+    "ru": "Педагог"
   },
   "Ota-ona": {
     "en": "Parent",
@@ -659,9 +659,9 @@
     "en": "Back to website",
     "ru": "Вернуться на сайт"
   },
-  "Logoped kabineti": {
+  "O‘qituvchi kabineti": {
     "en": "Therapist dashboard",
-    "ru": "Кабинет логопеда"
+    "ru": "Кабинет педагога"
   },
   "Yangi ro‘yxatdan o‘tish so‘rovlari": {
     "en": "New registration requests",
@@ -823,9 +823,9 @@
     "en": "Uploaded files",
     "ru": "Загруженные файлы"
   },
-  "Faqat logopedlar": {
+  "Faqat o‘qituvchilar": {
     "en": "Therapists only",
-    "ru": "Только логопеды"
+    "ru": "Только педагоги"
   },
   "Tasdiqlangan foydalanuvchilar": {
     "en": "Approved users",
@@ -843,9 +843,9 @@
     "en": "Access permissions",
     "ru": "Разграничение полномочий"
   },
-  "O‘zimga biriktirilgan o‘quvchilar uchun logoped vakolati": {
+  "O‘zimga biriktirilgan o‘quvchilar uchun o‘qituvchi vakolati": {
     "en": "Therapist access to my assigned students",
-    "ru": "Полномочия логопеда для моих учеников"
+    "ru": "Полномочия педагога для моих учеников"
   },
   "Bosh sahifada barcha foydalanuvchilarga ko‘rsatiladigan mashq.": {
     "en": "An exercise shown on the home page for all users.",
@@ -1263,9 +1263,9 @@
     "en": "Active tasks",
     "ru": "Активные задания"
   },
-  "Logoped tekshirgan": {
+  "O‘qituvchi tekshirgan": {
     "en": "Reviewed by therapist",
-    "ru": "Проверено логопедом"
+    "ru": "Проверено педагогом"
   },
   "Bugungi e’tibor": {
     "en": "Today’s focus",
@@ -1327,9 +1327,9 @@
     "en": "Update status",
     "ru": "Обновить статус"
   },
-  "Logoped tekshiruvi:": {
+  "O‘qituvchi tekshiruvi:": {
     "en": "Therapist review:",
-    "ru": "Проверка логопеда:"
+    "ru": "Проверка педагога:"
   },
   "Ota-ona:": {
     "en": "Parent:",
@@ -1423,9 +1423,9 @@
     "en": "You can ask a parent to help you write",
     "ru": "Можно написать с помощью родителей"
   },
-  "Javobni logoped tekshiradi.": {
+  "Javobni o‘qituvchi tekshiradi.": {
     "en": "Your therapist will review the answer.",
-    "ru": "Ответ проверит логопед."
+    "ru": "Ответ проверит педагог."
   },
   "Bajarilgan mashqlar": {
     "en": "Completed exercises",
@@ -1575,9 +1575,9 @@
     "en": "a new possibility.",
     "ru": "новая возможность."
   },
-  "Logoped, bola va ota-onani bog‘laydigan": {
+  "O‘qituvchi, bola va ota-onani bog‘laydigan": {
     "en": "Connecting therapists, children and parents",
-    "ru": "Объединяем логопеда, ребёнка и родителей"
+    "ru": "Объединяем педагога, ребёнка и родителей"
   },
   "mehrli ta’lim muhiti.": {
     "en": "in a caring learning environment.",
@@ -1899,9 +1899,9 @@
     "en": "Export CSV",
     "ru": "Экспорт CSV"
   },
-  "Kontent administratori bolalar yozuvlariga avtomatik kirish huquqiga ega emas. Logoped sifatida ham ishlasangiz, alohida vakolatni tanlang. Bu faqat o‘zingizga biriktirilgan o‘quvchilarni ochadi.": {
+  "Kontent administratori bolalar yozuvlariga avtomatik kirish huquqiga ega emas. O‘qituvchi sifatida ham ishlasangiz, alohida vakolatni tanlang. Bu faqat o‘zingizga biriktirilgan o‘quvchilarni ochadi.": {
     "en": "Content administration does not automatically grant access to children’s records. Enable separate therapist access if you also work as a therapist. This only opens your assigned students.",
-    "ru": "Управление контентом не даёт автоматического доступа к данным детей. Если вы также работаете логопедом, включите отдельные полномочия. Доступ откроется только к вашим ученикам."
+    "ru": "Управление контентом не даёт автоматического доступа к данным детей. Если вы также работаете педагогом, включите отдельные полномочия. Доступ откроется только к вашим ученикам."
   },
   "Kirish ChatGPT hisobi orqali ishlaydi. Ro‘yxatdan o‘tish so‘rovi foydalanuvchiga avtomatik vakolat bermaydi.": {
     "en": "Sign-in uses a ChatGPT account. A registration request does not automatically grant permissions.",
@@ -1919,9 +1919,9 @@
     "en": "For word and sentence games, enter a picture symbol as the prompt and syllables or words in the correct order as answers. For memory, enter 6 different picture symbols. Use answer index 0 for these types.",
     "ru": "Для word и sentence укажите значок-картинку в вопросе, а в ответах — слоги или слова в правильном порядке. Для memory — 6 разных значков. Для этих типов укажите номер ответа 0."
   },
-  "Logoped va bola U tovushini mashq qilmoqda": {
+  "O‘qituvchi va bola U tovushini mashq qilmoqda": {
     "en": "A therapist and child practising the U sound",
-    "ru": "Логопед и ребёнок отрабатывают звук У"
+    "ru": "Педагог и ребёнок отрабатывают звук У"
   },
   "Hisobingiz:": {
     "en": "Your account:",
@@ -1939,9 +1939,9 @@
     "en": "Your full name",
     "ru": "Ваше имя и фамилия"
   },
-  "Tanlangan rol administrator tasdig‘idan keyin faollashadi. O‘quvchi hisobi ota-ona yoki logoped yaratgan tasdiqlangan taklif orqali ochiladi.": {
+  "Tanlangan rol administrator tasdig‘idan keyin faollashadi. O‘quvchi hisobi ota-ona yoki o‘qituvchi yaratgan tasdiqlangan taklif orqali ochiladi.": {
     "en": "Your chosen role becomes active after administrator approval. Student accounts are created through a verified invitation from a parent or therapist.",
-    "ru": "Выбранная роль активируется после одобрения администратора. Аккаунт ученика создаётся по подтверждённому приглашению родителя или логопеда."
+    "ru": "Выбранная роль активируется после одобрения администратора. Аккаунт ученика создаётся по подтверждённому приглашению родителя или педагога."
   },
   "Keyingi oynada ChatGPT hisobingizga kirasiz. Parolingiz ushbu saytda saqlanmaydi.": {
     "en": "Sign in to your ChatGPT account in the next window. This website does not store your password.",
@@ -1983,17 +1983,17 @@
     "en": "sound",
     "ru": "звук"
   },
-  "Namunaviy o‘quv material · Demo. Individual talaffuz mashqini logoped bilan kelishing.": {
+  "Namunaviy o‘quv material · Demo. Individual talaffuz mashqini o‘qituvchi bilan kelishing.": {
     "en": "Sample learning material · Demo. Agree individual pronunciation exercises with your therapist.",
-    "ru": "Пример учебного материала · Демо. Индивидуальные упражнения на произношение согласуйте с логопедом."
+    "ru": "Пример учебного материала · Демо. Индивидуальные упражнения на произношение согласуйте с педагогом."
   },
   "Rasmda kim bor? U nima qilyapti? Javobni kattalar bilan muhokama qiling. Erkin javob avtomatik baholanmaydi.": {
     "en": "Who is in the picture? What are they doing? Discuss your answer with an adult. Free responses are not automatically graded.",
     "ru": "Кто изображён на картинке? Что он делает? Обсудите ответ со взрослым. Свободный ответ не оценивается автоматически."
   },
-  "Logoped va bola U tovushini ko‘zgu va kartochka bilan mashq qilmoqda": {
+  "O‘qituvchi va bola U tovushini ko‘zgu va kartochka bilan mashq qilmoqda": {
     "en": "A therapist and child practising U with a mirror and flashcard",
-    "ru": "Логопед и ребёнок отрабатывают звук У с зеркалом и карточкой"
+    "ru": "Педагог и ребёнок отрабатывают звук У с зеркалом и карточкой"
   },
   "Oldingi banner": {
     "en": "Previous banner",
@@ -2027,9 +2027,9 @@
     "en": "Complete your first exercise to start your history here.",
     "ru": "Выполните первое упражнение — здесь начнётся ваша история."
   },
-  "Yangi topshiriq, jadval va logoped izohlari shu yerda ko‘rinadi.": {
+  "Yangi topshiriq, jadval va o‘qituvchi izohlari shu yerda ko‘rinadi.": {
     "en": "New tasks, schedule updates and therapist comments appear here.",
-    "ru": "Здесь появляются новые задания, изменения расписания и комментарии логопеда."
+    "ru": "Здесь появляются новые задания, изменения расписания и комментарии педагога."
   },
   "Taklif 7 kun amal qiladi. Uni faqat ko‘rsatilgan elektron pochta egasi qabul qila oladi. Havola avtomatik yuborilmaydi.": {
     "en": "The invitation is valid for 7 days and can only be accepted by the specified email owner. The link is not sent automatically.",
@@ -2075,9 +2075,9 @@
     "en": "Create your administrator account as the owner of this private site.",
     "ru": "Создайте аккаунт администратора как владелец закрытого сайта."
   },
-  "Logoped yoki administrator sizga rol biriktirgach, kabinet ochiladi.": {
+  "O‘qituvchi yoki administrator sizga rol biriktirgach, kabinet ochiladi.": {
     "en": "Your dashboard opens once a therapist or administrator assigns your role.",
-    "ru": "Кабинет откроется после назначения роли логопедом или администратором."
+    "ru": "Кабинет откроется после назначения роли педагогом или администратором."
   },
   "O‘quvchini tanlang": {
     "en": "Select a student",
@@ -2111,17 +2111,17 @@
     "en": "MINUTES",
     "ru": "МИНУТ"
   },
-  "Mashqni kattalar bilan, zo‘riqmasdan bajaring. Bola charchasa, tanaffus qiling. Individual talaffuz mashqlarini logoped bilan kelishing.": {
+  "Mashqni kattalar bilan, zo‘riqmasdan bajaring. Bola charchasa, tanaffus qiling. Individual talaffuz mashqlarini o‘qituvchi bilan kelishing.": {
     "en": "Practise with an adult without strain. Take a break if the child is tired. Agree individual pronunciation exercises with your therapist.",
-    "ru": "Выполняйте упражнение со взрослым, без напряжения. Если ребёнок устал, сделайте перерыв. Индивидуальные упражнения на произношение согласуйте с логопедом."
+    "ru": "Выполняйте упражнение со взрослым, без напряжения. Если ребёнок устал, сделайте перерыв. Индивидуальные упражнения на произношение согласуйте с педагогом."
   },
   "tovushi bilan ishlash": {
     "en": "sound practice",
     "ru": "работа со звуком"
   },
-  "Tovushni shakllantirish usulini logoped belgilaydi. Quyidagi bosqichlar logoped bilan ishlash uchun ketma-ketlikdir.": {
+  "Tovushni shakllantirish usulini o‘qituvchi belgilaydi. Quyidagi bosqichlar o‘qituvchi bilan ishlash uchun ketma-ketlikdir.": {
     "en": "Your therapist chooses the sound development approach. The following stages describe the sequence for working together.",
-    "ru": "Способ постановки звука выбирает логопед. Ниже указана последовательность совместной работы."
+    "ru": "Способ постановки звука выбирает педагог. Ниже указана последовательность совместной работы."
   },
   "Artikulyatsion tayyorgarlik.": {
     "en": "Articulation preparation.",
@@ -2151,13 +2151,13 @@
     "en": "Answer or completion comment",
     "ru": "Ответ или комментарий о выполнении"
   },
-  "Shaxsiy kabinetdagi ma’lumotlar serverda saqlanadi. Ota-ona va o‘quvchi faqat biriktirilgan profilni, logoped esa o‘z o‘quvchilarini ko‘radi. Administrator rollar va bog‘lanishlarni boshqaradi.": {
+  "Shaxsiy kabinetdagi ma’lumotlar serverda saqlanadi. Ota-ona va o‘quvchi faqat biriktirilgan profilni, o‘qituvchi esa o‘z o‘quvchilarini ko‘radi. Administrator rollar va bog‘lanishlarni boshqaradi.": {
     "en": "Dashboard information is stored on the server. Parents and students see only linked profiles, and therapists see their own students. The administrator manages roles and account links.",
-    "ru": "Данные кабинета хранятся на сервере. Родитель и ученик видят только связанный профиль, а логопед — своих учеников. Администратор управляет ролями и связями аккаунтов."
+    "ru": "Данные кабинета хранятся на сервере. Родитель и ученик видят только связанный профиль, а педагог — своих учеников. Администратор управляет ролями и связями аккаунтов."
   },
-  "Yuklangan PDF, rasm va audio fayllar uchun kirish huquqi serverda tekshiriladi. Administrator faqat logopedlar yoki tasdiqlangan foydalanuvchilar uchun material joylashtirishi mumkin.": {
+  "Yuklangan PDF, rasm va audio fayllar uchun kirish huquqi serverda tekshiriladi. Administrator faqat o‘qituvchilar yoki tasdiqlangan foydalanuvchilar uchun material joylashtirishi mumkin.": {
     "en": "Access to uploaded PDFs, images and audio is checked on the server. Resources can be limited to therapists or approved users.",
-    "ru": "Доступ к загруженным PDF, изображениям и аудио проверяется на сервере. Материалы можно ограничить логопедами или подтверждёнными пользователями."
+    "ru": "Доступ к загруженным PDF, изображениям и аудио проверяется на сервере. Материалы можно ограничить педагогами или подтверждёнными пользователями."
   },
   "Bolani qo‘shishdan oldin qonuniy vakilning roziligi olinadi. Tashxis, audioyozuv va keraksiz shaxsiy ma’lumotlarni kiritmang. Tuzatish yoki o‘chirish masalasida platforma administratoriga murojaat qiling.": {
     "en": "Obtain consent from the legal representative before adding a child. Do not enter diagnoses, audio recordings or unnecessary personal data. Contact the administrator for corrections or deletion.",
@@ -2167,9 +2167,9 @@
     "en": "The home page uses a speech therapy image supplied by the site owner.",
     "ru": "На главной странице используется изображение логопедического занятия, предоставленное владельцем сайта."
   },
-  "Mashqlar ta’lim uchun mo‘ljallangan. Individual mashg‘ulot rejasini logoped belgilaydi. O‘yin ballari klinik baholash hisoblanmaydi.": {
+  "Mashqlar ta’lim uchun mo‘ljallangan. Individual mashg‘ulot rejasini o‘qituvchi belgilaydi. O‘yin ballari klinik baholash hisoblanmaydi.": {
     "en": "Exercises are educational. A therapist sets the individual plan. Game scores are not a clinical assessment.",
-    "ru": "Упражнения предназначены для обучения. Индивидуальный план составляет логопед. Игровые баллы не являются клинической оценкой."
+    "ru": "Упражнения предназначены для обучения. Индивидуальный план составляет педагог. Игровые баллы не являются клинической оценкой."
   },
   "AI yordamchi": {
     "en": "AI assistant",
@@ -2287,9 +2287,9 @@
     "en": "Copy failed. Select the text and copy it manually.",
     "ru": "Не удалось скопировать. Выделите текст и скопируйте вручную."
   },
-  "Yordamchi administrator va logoped uchun.": {
-    "en": "The assistant is available to administrators and speech therapists.",
-    "ru": "Помощник доступен администратору и логопеду."
+  "Yordamchi administrator va o‘qituvchi uchun.": {
+    "en": "The assistant is available to administrators and teachers.",
+    "ru": "Помощник доступен администратору и педагогу."
   },
   "AI hali ulanmagan. Administrator server ulanishini sozlashi kerak.": {
     "en": "AI is not connected yet. The administrator must configure the server connection.",
@@ -2487,9 +2487,9 @@
     "en": "Task reviewed",
     "ru": "Задание проверено"
   },
-  "Tekshirish uchun alohida logoped vakolati kerak": {
+  "Tekshirish uchun alohida o‘qituvchi vakolati kerak": {
     "en": "Care permission is required to review tasks",
-    "ru": "Для проверки необходимы полномочия логопеда"
+    "ru": "Для проверки необходимы полномочия педагога"
   },
   "Vazifa bajarilmagan yoki avval tekshirilgan. Ro‘yxatni yangilang.": {
     "en": "Task is not completed or has already been reviewed. Refresh the list.",
@@ -2827,9 +2827,9 @@
     "en": "Your review was temporarily hidden by an administrator.",
     "ru": "Ваш отзыв временно скрыт администратором."
   },
-  "Sharh qoldirish uchun tasdiqlangan ota-ona, logoped yoki administrator hisobi kerak.": {
-    "en": "A confirmed parent, speech therapist or administrator account is required to leave a review.",
-    "ru": "Чтобы оставить отзыв, нужен подтверждённый аккаунт родителя, логопеда или администратора."
+  "Sharh qoldirish uchun tasdiqlangan ota-ona, o‘qituvchi yoki administrator hisobi kerak.": {
+    "en": "A confirmed parent, teacher or administrator account is required to leave a review.",
+    "ru": "Чтобы оставить отзыв, нужен подтверждённый аккаунт родителя, педагога или администратора."
   },
   "Baho qoldirish uchun": {
     "en": "To leave a rating, please",
