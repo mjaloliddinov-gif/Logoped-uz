@@ -3,10 +3,10 @@ import {identity,database,json,sameOrigin} from '../../lib/server';
 export const dynamic='force-dynamic';
 const config=()=>{const e=env as unknown as Record<string,string>;return {key:e.OPENAI_API_KEY,model:e.OPENAI_MODEL}};
 async function member(){try{const {member:m}=await identity();return ['admin','logoped'].includes(m.role)?m:null}catch{return null}}
-export async function GET(){if(!await member())return json({error:'Yordamchi administrator va logoped uchun.'},403);const c=config();return json({configured:!!(c.key&&c.model)})}
+export async function GET(){if(!await member())return json({error:'Yordamchi administrator va o‘qituvchi uchun.'},403);const c=config();return json({configured:!!(c.key&&c.model)})}
 export async function POST(req:Request){
  if(!sameOrigin(req))return json({error:'So‘rov manbasi rad etildi'},403);
- const m=await member();if(!m)return json({error:'Yordamchi administrator va logoped uchun.'},403);
+ const m=await member();if(!m)return json({error:'Yordamchi administrator va o‘qituvchi uchun.'},403);
  try{
  const raw=await req.text();if(raw.length>8000)return json({error:'Savol juda uzun.'},413);
  let b:any;try{b=JSON.parse(raw)}catch{return json({error:'So‘rov formati noto‘g‘ri.'},400)}

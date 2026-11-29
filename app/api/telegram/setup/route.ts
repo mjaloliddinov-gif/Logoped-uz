@@ -12,7 +12,7 @@ export async function GET(req:Request){
   const me=await telegram('getMe',{});
   await telegram('setWebhook',{url:site+'/api/telegram/webhook',secret_token:secret,allowed_updates:['message','callback_query'],drop_pending_updates:true});
   await telegram('setMyCommands',{commands:[{command:'start',description:'Ro‘yxatdan o‘tish'},{command:'kod',description:'Saytga kirish kodi'}]});
-  await telegram('setMyDescription',{description:'LOGOPED.UZ — logoped, bola va ota-onani bog‘laydigan platforma. Shu yerda ro‘yxatdan o‘ting va saytga kirish kodini oling.'});
+  await telegram('setMyDescription',{description:'LOGOPED.UZ — o‘qituvchi, bola va ota-onani bog‘laydigan platforma. Shu yerda ro‘yxatdan o‘ting va saytga kirish kodini oling.'});
   await putSetting('telegram_bot',{username:me.username}).run();
   return json({ok:true,username:me.username,webhook:site+'/api/telegram/webhook'});
  }catch(e){return json({error:e instanceof Error?e.message:'telegram_error'},502)}

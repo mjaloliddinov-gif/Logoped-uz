@@ -19,10 +19,10 @@ export function describeRecord(kind:string,data:any,pupilName:string,actorIsStaf
  const who=' — <b>'+esc(pupilName,80)+'</b>';
  if(kind==='task'){
   if(!actorIsStaff){const done=data.status==='Bajarildi';return (done?'✅ <b>Vazifa bajarildi</b>':'🔄 <b>Vazifa holati yangilandi</b>')+who+'\n\n<b>'+esc(data.title,200)+'</b>\nHolati: '+esc(data.status,40)+(data.answer?'\n\n💬 Javob: '+esc(data.answer,800):'')}
-  if(data.status==='Logoped tekshirdi')return '✅ <b>Vazifa tekshirildi</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>'+(data.reviewComment?'\n\n💬 Logoped izohi: '+esc(data.reviewComment,800):'');
+  if(data.status==='O‘qituvchi tekshirdi')return '✅ <b>Vazifa tekshirildi</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>'+(data.reviewComment?'\n\n💬 O‘qituvchi izohi: '+esc(data.reviewComment,800):'');
   return '📝 <b>Uyga vazifa</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>'+(data.body?'\n'+esc(data.body,900):'')+(data.due?'\n\n⏰ Muddat: '+esc(data.due,20):'')+(data.minutes?'\n⏱ Taxminan '+esc(data.minutes,4)+' daqiqa':'');
  }
- if(kind==='note')return '💬 <b>Logopeddan izoh</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>\n'+esc(data.body,1500);
+ if(kind==='note')return '💬 <b>O‘qituvchidan izoh</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>\n'+esc(data.body,1500);
  if(kind==='grade')return '⭐ <b>Yangi baho</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>: '+esc(data.score,2)+' / 5'+(data.criteria?'\nMezon: '+esc(data.criteria,300):'')+(data.comment?'\n\n💬 '+esc(data.comment,800):'');
  if(kind==='session')return '📅 <b>Mashg‘ulot</b>'+who+'\n\n<b>'+esc(data.title,200)+'</b>\n🗓 '+esc(data.date,20)+(data.time?' · '+esc(data.time,10):'')+(data.status?'\nHolati: '+esc(data.status,40):'')+(data.body?'\n'+esc(data.body,600):'');
  if(kind==='observation')return '📊 <b>Kuzatuv natijasi</b>'+who+'\n\n'+(data.title?esc(data.title,200)+': ':'')+esc(data.correct,6)+' / '+esc(data.total,6)+' to‘g‘ri';

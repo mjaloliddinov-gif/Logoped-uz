@@ -1,4 +1,4 @@
-// Telegram bot: registration by role, logoped approval, invite links and one-time code sign-in.
+// Telegram bot: registration by role, o‘qituvchi approval, invite links and one-time code sign-in.
 // Telegram and Supabase Auth are faked; the database is a real SQLite copy of the schema.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript'),{DatabaseSync}=require('node:sqlite');
 const env={TELEGRAM_BOT_TOKEN:'123:abc',TELEGRAM_WEBHOOK_SECRET:'s3cret-value',NEXT_PUBLIC_SITE_URL:'https://site.test',NEXT_PUBLIC_SUPABASE_URL:'https://x.supabase.co',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_x',SUPABASE_SECRET_KEY:'sb_secret_x'};
@@ -34,7 +34,7 @@ const profileOf=id=>JSON.parse(row('SELECT value FROM settings WHERE id=?','prof
  sql.prepare("INSERT INTO settings VALUES ('telegram_approvers',?)").run(JSON.stringify({ids:[500]}));
  ok((await webhook.POST(new Request('https://site.test/api/telegram/webhook',{method:'POST',headers:{'x-telegram-bot-api-secret-token':'wrong'},body:'{}'}))).status,403,'wrong secret');
  // --- parent: role question, own contact only, active at once ---
- await say(77,'/start');assert.match(lastTo(77),/Siz kimsiz\?[\s\S]*Ota-ona[\s\S]*O‘quvchi[\s\S]*Logoped/);n++;
+ await say(77,'/start');assert.match(lastTo(77),/Siz kimsiz\?[\s\S]*Ota-ona[\s\S]*O‘quvchi[\s\S]*O‘qituvchi/);n++;
  await say(77,'salom');assert.match(lastTo(77),/tugmalardan birini bosing/);n++;
  await say(77,'👨‍👩‍👧 Ota-ona');assert.match(lastTo(77),/ismingiz va familiyangizni/);n++;
  await say(77,'A');assert.match(lastTo(77),/matn bilan yozing/);n++;
@@ -47,18 +47,18 @@ const profileOf=id=>JSON.parse(row('SELECT value FROM settings WHERE id=?','prof
  await say(77,'/kod');assert.match(to(77).filter(s=>/kodingiz/.test(s.body.text||'')).at(-1).body.text,/Siz <b>ota-ona<\/b> sifatida kirasiz/);n++;
  const c2=codeFor(77);await say(77,'🔑 Kirish kodi');const c3=codeFor(77);if(c2!==c3)ok(await signIn(c2),400,'older code replaced');ok(await signIn(c3),200);
  // --- logoped: pending until an approver confirms in Telegram ---
- await say(88,'/start');await say(88,'🩺 Logoped');await say(88,'Aziza Olimova');assert.match(lastTo(88),/Administrator sizni/);n++;
- await contact(88);const lg=userOf(88);ok(roleOf(lg.id),'pending');assert.match(lastTo(88),/logoped<\/b> sifatida ro‘yxatdan o‘tdingiz/);
+ await say(88,'/start');await say(88,'🩺 O‘qituvchi');await say(88,'Aziza Olimova');assert.match(lastTo(88),/Administrator sizni/);n++;
+ await contact(88);const lg=userOf(88);ok(roleOf(lg.id),'pending');assert.match(lastTo(88),/o‘qituvchi<\/b> sifatida ro‘yxatdan o‘tdingiz/);
  ok(to(88).some(s=>/kirish kodingiz/.test(s.body.text||'')),false,'no code before approval');
- const ask=to(500).at(-1);assert.match(ask.body.text,/Yangi logoped so‘rovi[\s\S]*Aziza Olimova/);ok(ask.body.reply_markup.inline_keyboard[0][0].callback_data,'ap:'+lg.id);
+ const ask=to(500).at(-1);assert.match(ask.body.text,/Yangi o‘qituvchi so‘rovi[\s\S]*Aziza Olimova/);ok(ask.body.reply_markup.inline_keyboard[0][0].callback_data,'ap:'+lg.id);
  ok(Number(row("SELECT count(*) n FROM notifications WHERE owner='admin1'").n),1,'administrator notified on the site');
  await post({callback_query:{id:'q1',from:{id:77},data:'ap:'+lg.id,message:{chat:{id:77},message_id:1,text:'x'}}});ok(roleOf(lg.id),'pending','only approvers can approve');
  assert.match(sent.filter(s=>s.method==='answerCallbackQuery').at(-1).body.text,/huquqi yo‘q/);n++;
  await post({callback_query:{id:'q2',from:{id:500},data:'ap:'+lg.id,message:{chat:{id:500},message_id:7,text:ask.body.text}}});
  ok(roleOf(lg.id),'logoped');assert.match(lastTo(88)||to(88).at(-2).body.text,/kodingiz|«🔑/);n++;
- assert.match(to(88).filter(s=>/kodingiz/.test(s.body.text||'')).at(-1).body.text,/Hisobingiz tasdiqlandi[\s\S]*logoped/);n++;
+ assert.match(to(88).filter(s=>/kodingiz/.test(s.body.text||'')).at(-1).body.text,/Hisobingiz tasdiqlandi[\s\S]*o‘qituvchi/);n++;
  assert.match(sent.filter(s=>s.method==='editMessageText').at(-1).body.text,/Tasdiqlandi/);n++;
- await say(89,'/start');await say(89,'🩺 Logoped');await say(89,'Soxta Odam');await contact(89);const fake=userOf(89);
+ await say(89,'/start');await say(89,'🩺 O‘qituvchi');await say(89,'Soxta Odam');await contact(89);const fake=userOf(89);
  await post({callback_query:{id:'q3',from:{id:500},data:'rj:'+fake.id,message:{chat:{id:500},message_id:8,text:'x'}}});ok(roleOf(fake.id),'pending');ok(profileOf(fake.id).requestedRole,'rejected');assert.match(lastTo(89),/tasdiqlanmadi/);
  // --- invites open the bot and link the account to the child ---
  const now=new Date().toISOString(),later=new Date(Date.now()+86400000).toISOString();
